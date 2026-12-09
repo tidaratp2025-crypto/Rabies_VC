@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRIRACHA RABIES | Local Desktop</title>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--teal:#0e9384;--bg:#f2f5f9;--ink:#203449;--muted:#718096;--line:#e3eaf1;--red:#cf4545;--amber:#b87912;--green:#168365}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:"Leelawadee UI","Tahoma",sans-serif;color:var(--ink);font-size:14px}
+.shell{display:flex;min-height:100vh}.sidebar{width:245px;background:linear-gradient(180deg,#102a43,#174768);color:#fff;padding:22px 15px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 7px 24px}.logo{height:42px;width:42px;border-radius:13px;background:#e2f5f1;color:#087f73;display:grid;place-items:center;font-size:22px;font-weight:bold}
+.brand strong{font-size:15px;display:block;letter-spacing:.3px}.brand small{font-size:10px;color:#b8cbd9}
+.navlabel{font-size:10px;color:#94adbf;letter-spacing:1.3px;padding:10px 11px 7px}.nav button{display:block;width:100%;border:0;background:transparent;color:#d9e4ed;text-align:left;padding:11px;border-radius:9px;font:inherit;font-size:13px;cursor:pointer;margin:2px 0}
+.nav button:hover,.nav button.active{background:#ffffff20;color:#fff}.nav button .ico{display:inline-block;width:27px}.sidefoot{font-size:10px;color:#a8bdcc;margin:28px 10px;line-height:1.8}
+.main{flex:1;min-width:0}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.topbar small{color:var(--muted)}.topbar b{color:var(--navy)}.content{padding:25px 28px;max-width:1500px;margin:auto}
+.view{display:none}.view.active{display:block}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px}h1{font-size:23px;margin:0 0 5px;color:var(--navy)}.sub{font-size:12px;color:var(--muted)}
+.btn{border:0;border-radius:8px;padding:10px 15px;font:inherit;font-size:12px;cursor:pointer}.primary{background:var(--blue);color:white}.soft{background:#eaf2f9;color:var(--blue)}.danger{background:#fff0ef;color:var(--red)}.green{background:#e8f7f1;color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-bottom:16px}.kpi,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 12px #1d355707}
+.kpi{padding:16px}.kpihead{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.kpiicon{width:30px;height:30px;border-radius:9px;background:#edf4fa;display:grid;place-items:center}.value{font-size:27px;font-weight:bold;color:var(--navy);margin:8px 0 1px}.hint{font-size:10px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}.panel{padding:18px;margin-bottom:15px;min-width:0}.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.panel h3{font-size:14px;margin:0}.panelhead small{font-size:10px;color:var(--muted)}
+.chart{height:235px;width:100%;display:block}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th{text-align:left;background:#f7f9fb;color:#6c7f91;font-weight:600;padding:11px 10px}td{padding:11px 10px;border-top:1px solid #edf1f5}.empty{text-align:center;color:#8a9aaa;padding:24px}
+.pill{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;background:#edf3f8;color:#536b80}.pill.red{background:#fff0ef;color:#c43d3d}.pill.green{background:#e8f7f1;color:#168365}.pill.amber{background:#fff6e5;color:#a96b0b}
+.notice{background:#fff8e8;border:1px solid #f0dfba;color:#87621b;padding:12px 14px;border-radius:9px;font-size:11px;line-height:1.7;margin-bottom:14px}
+.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.section{font-size:13px;color:var(--blue);font-weight:bold;padding:13px 0 9px;border-bottom:1px solid var(--line);margin-bottom:13px}.field label{display:block;font-size:11px;color:#53677b;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #dce5ed;border-radius:8px;padding:10px;font:inherit;font-size:12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#5d9ac8;box-shadow:0 0 0 3px #1769aa12}.field textarea{min-height:75px;resize:vertical}.span2{grid-column:span 2}.span3{grid-column:span 3}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:13px}.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;font-size:12px;background:white}
+.toast{position:fixed;right:22px;bottom:22px;background:#173d5c;color:white;padding:13px 17px;border-radius:9px;box-shadow:0 8px 25px #0002;display:none;z-index:10;font-size:12px}
+.smallnote{font-size:10px;color:var(--muted);line-height:1.7}.filelabel{display:inline-block}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:720px){.sidebar{width:62px;padding:14px 6px}.brand{padding:4px 3px 20px}.brand>div:last-child,.navlabel,.navtext,.sidefoot{display:none}.nav button{text-align:center;padding:12px 4px}.nav button .ico{width:auto}.topbar{padding:0 13px}.content{padding:17px 12px}.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.span2,.span3{grid-column:span 1}.head{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">✚</div><div><strong>SRIRACHA RABIES</strong><small>Surveillance & Response</small></div></div>
+ <div class="navlabel">MAIN MENU</div>
+ <nav class="nav">
+  <button class="active" data-view="dashboard"><span class="ico">▦</span><span class="navtext">ภาพรวม Dashboard</span></button>
+  <button data-view="new"><span class="ico">＋</span><span class="navtext">แจ้งเหตุสัตว์กัด/สัมผัส</span></button>
+  <button data-view="records"><span class="ico">▤</span><span class="navtext">ทะเบียนเหตุการณ์</span></button>
+  <button data-view="backup"><span class="ico">⇅</span><span class="navtext">สำรอง/กู้คืนข้อมูล</span></button>
+ </nav>
+ <div class="sidefoot">สำนักงานสาธารณสุขอำเภอศรีราชา<br>Local Desktop Edition<br>ข้อมูลเก็บในเครื่องนี้เท่านั้น</div>
+</aside>
+<main class="main">
+ <header class="topbar"><small>ระบบเฝ้าระวังโรคพิษสุนัขบ้า / <b id="crumb">ภาพรวม</b></small><small>โหมด: <b>Local Desktop</b></small><small>Google Sheets: <b id="connectionStatus">กำลังตรวจสอบ…</b></small></header>
+ <div class="content">
+  <section id="dashboard" class="view active">
+   <div class="head"><div><h1>ภาพรวมสถานการณ์โรคพิษสุนัขบ้า</h1><div class="sub">ติดตามเหตุการณ์สัตว์กัด/ข่วน/สัมผัสเสี่ยงในพื้นที่อำเภอศรีราชา</div></div><button class="btn primary" onclick="showView('new')">＋ บันทึกเหตุการณ์ใหม่</button></div>
+   <div class="grid">
+    <div class="kpi"><div class="kpihead">เหตุการณ์ทั้งหมด <span class="kpiicon">📋</span></div><div class="value" id="kTotal">0</div><div class="hint">รายการที่บันทึกในเครื่องนี้</div></div>
+    <div class="kpi"><div class="kpihead">เหตุการณ์เดือนนี้ <span class="kpiicon">📅</span></div><div class="value" id="kMonth">0</div><div class="hint">นับตามวันที่เกิดเหตุ</div></div>
+    <div class="kpi"><div class="kpihead">ผู้สัมผัส/ผู้ถูกกัด <span class="kpiicon">👥</span></div><div class="value" id="kPersons">0</div><div class="hint">จำนวนตามที่แจ้ง</div></div>
+    <div class="kpi"><div class="kpihead">เหตุการณ์ยังไม่ปิด <span class="kpiicon">⏳</span></div><div class="value" id="kOpen">0</div><div class="hint">รอดำเนินการ/ติดตาม</div></div>
+    <div class="kpi"><div class="kpihead">เหตุเร่งติดตาม <span class="kpiicon">⚠️</span></div><div class="value" id="kUrgent">0</div><div class="hint">ตามระดับที่บันทึก</div></div>
+   </div>
+   <div class="cols">
+    <div class="panel"><div class="panelhead"><h3>แนวโน้มเหตุการณ์รายเดือน</h3><small>6 เดือนล่าสุด</small></div><canvas id="monthChart" class="chart"></canvas></div>
+    <div class="panel"><div class="panelhead"><h3>จำแนกตามชนิดสัตว์</h3><small>เหตุการณ์ทั้งหมด</small></div><canvas id="animalChart" class="chart"></canvas></div>
+   </div>
+   <div class="panel"><div class="panelhead"><h3>เหตุการณ์ล่าสุด</h3><button class="btn soft" onclick="showView('records')">ดูทะเบียนทั้งหมด</button></div><div class="tablewrap"><table><thead><tr><th>รหัสเหตุการณ์</th><th>วันที่</th><th>สัตว์</th><th>ตำบล</th><th>ความเสี่ยง</th><th>สถานะ</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+  </section>
+  <section id="new" class="view">
+   <div class="head"><div><h1>แจ้งเหตุสัตว์กัด/ข่วน/สัมผัสเสี่ยง</h1><div class="sub">บันทึกเหตุการณ์เบื้องต้นเพื่อการประสานและติดตาม</div></div></div>
+   <div class="notice"><b>ข้อควรทราบ:</b> ผู้ถูกกัดหรือสัมผัสเสี่ยงต้องได้รับการประเมินจากบุคลากรทางการแพทย์โดยเร็ว ระบบนี้ใช้บันทึกและติดตามข้อมูลเท่านั้น ไม่ใช้แทนการวินิจฉัยหรือกำหนดวัคซีน/RIG</div>
+   <form id="incidentForm" onsubmit="saveIncident(event)">
+    <div class="panel">
+     <div class="section">1. ข้อมูลการแจ้งเหตุ</div>
+     <div class="formgrid">
+      <div class="field"><label>วันที่เกิดเหตุ *</label><input type="date" name="event_date" required></div>
+      <div class="field"><label>เวลาที่เกิดเหตุ</label><input type="time" name="event_time"></div>
+      <div class="field"><label>จำนวนผู้สัมผัส/ผู้ถูกกัด</label><input type="number" name="person_count" min="1" value="1"></div>
+      <div class="field"><label>ชื่อผู้แจ้ง</label><input name="reporter_name" maxlength="150"></div>
+      <div class="field"><label>โทรศัพท์ผู้แจ้ง</label><input name="reporter_phone" maxlength="30"></div>
+      <div class="field"><label>หน่วยบริการที่รับแจ้ง</label><input name="facility_name" placeholder="เช่น รพ.สต. / โรงพยาบาล"></div>
+      <div class="field"><label>ตำบล</label><input name="subdistrict"></div>
+      <div class="field"><label>หมู่ที่/ชุมชน</label><input name="village"></div>
+      <div class="field"><label>Latitude</label><input name="latitude" type="number" step="any"></div>
+      <div class="field"><label>Longitude</label><input name="longitude" type="number" step="any"></div>
+     </div>
+     <div class="section">2. ลักษณะการสัมผัส</div>
+     <div class="formgrid">
+      <div class="field"><label>ลักษณะการสัมผัส *</label><select name="exposure_type" required><option value="">-- เลือก --</option><option>กัด</option><option>ข่วน</option><option>เลียบริเวณแผล/เยื่อบุ</option><option>สัมผัสน้ำลายสัตว์</option><option>อื่น ๆ</option></select></div>
+      <div class="field"><label>ตำแหน่งบาดแผล/สัมผัส</label><input name="exposure_site" placeholder="เช่น มือ แขน ขา ใบหน้า"></div>
+      <div class="field"><label>จำนวนบาดแผล</label><input name="wound_count" type="number" min="0"></div>
+     </div>
+     <div class="section">3. ข้อมูลสัตว์ก่อเหตุ</div>
+     <div class="formgrid">
+      <div class="field"><label>ชนิดสัตว์ *</label><select name="animal_type" required><option value="">-- เลือก --</option><option>สุนัข</option><option>แมว</option><option>ลิง</option><option>สัตว์เลี้ยงลูกด้วยนมอื่น</option><option>ไม่ทราบชนิด</option></select></div>
+      <div class="field"><label>รายละเอียด/สี/ลักษณะ</label><input name="animal_description"></div>
+      <div class="field"><label>สถานะสัตว์ขณะรับแจ้ง</label><select name="animal_status"><option value="">-- เลือก --</option><option>มีเจ้าของ</option><option>สัตว์จรจัด</option><option>จับ/กักดูอาการได้</option><option>หนีหาย/ไม่พบ</option><option>ตาย</option><option>ไม่ทราบ</option></select></div>
+      <div class="field"><label>ชื่อเจ้าของสัตว์</label><input name="animal_owner"></div>
+      <div class="field"><label>โทรศัพท์เจ้าของสัตว์</label><input name="animal_owner_phone"></div>
+      <div class="field"><label>สถานะติดตามสัตว์</label><select name="animal_observation_status"><option value="">-- เลือก --</option><option>ยังไม่เริ่มติดตาม</option><option>อยู่ระหว่างติดตาม</option><option>ติดตามครบตามแผน</option><option>ติดตามไม่ได้</option><option>ส่งตรวจทางห้องปฏิบัติการ</option></select></div>
+      <div class="field"><label>วันที่เริ่มติดตามสัตว์</label><input type="date" name="animal_observation_start"></div>
+      <div class="field"><label>วันที่สิ้นสุดแผนติดตาม</label><input type="date" name="animal_observation_end"></div>
+     </div>
+     <div class="section">4. การดูแลผู้สัมผัสเบื้องต้น</div>
+     <div class="formgrid">
+      <div class="field"><label>หน่วยบริการที่ประเมิน</label><input name="medical_facility"></div>
+      <div class="field"><label>วันที่ได้รับการประเมิน</label><input type="date" name="medical_assessment_date"></div>
+      <div class="field"><label>การล้างแผล</label><select name="wound_washing"><option value="">-- เลือก --</option><option>ล้างแล้ว</option><option>ยังไม่ได้ล้าง</option><option>ไม่ทราบ</option></select></div>
+      <div class="field"><label>สถานะวัคซีน</label><select name="vaccine_status"><option value="">-- เลือก --</option><option>แพทย์ประเมินและเริ่มวัคซีนแล้ว</option><option>แพทย์นัด/อยู่ระหว่างรับวัคซีน</option><option>ยังไม่ได้รับการประเมิน</option><option>ไม่ทราบ</option></select></div>
+      <div class="field"><label>สถานะ RIG</label><select name="rig_status"><option value="">-- เลือก --</option><option>แพทย์พิจารณาให้แล้ว</option><option>แพทย์พิจารณาไม่ให้</option><option>รอประเมิน</option><option>ไม่ทราบ</option></select></div>
+     </div>
+     <div class="section">5. การประเมินและหมายเหตุ</div>
+     <div class="formgrid">
+      <div class="field"><label>ระดับความเสี่ยง</label><select name="risk_level"><option>รอประเมิน</option><option>ต่ำ</option><option>ปานกลาง</option><option>สูง</option><option>เร่งด่วน</option></select></div>
+      <div class="field"><label>สถานะเหตุการณ์</label><select name="incident_status"><option>รับแจ้งใหม่</option><option>อยู่ระหว่างดำเนินการ</option><option>รอติดตามสัตว์</option><option>รอติดตามผู้สัมผัส</option><option>ปิดเหตุการณ์</option></select></div>
+      <div class="field span3"><label>รายละเอียดเพิ่มเติม</label><textarea name="notes" placeholder="หลีกเลี่ยงการบันทึกข้อมูลส่วนบุคคลที่ไม่จำเป็น"></textarea></div>
+     </div>
+     <div class="actions"><button type="reset" class="btn soft">ล้างแบบฟอร์ม</button><button type="submit" class="btn primary">บันทึกเหตุการณ์</button></div>
+    </div>
+   </form>
+  </section>
+  <section id="records" class="view">
+   <div class="head"><div><h1>ทะเบียนเหตุการณ์</h1><div class="sub">รายการเหตุการณ์ที่บันทึกในเบราว์เซอร์เครื่องนี้</div></div><button class="btn primary" onclick="showView('new')">＋ เพิ่มเหตุการณ์</button></div>
+   <div class="panel">
+    <div class="toolbar"><input id="searchBox" placeholder="ค้นหารหัส / ตำบล / ชนิดสัตว์" oninput="renderRecords()"><select id="statusFilter" onchange="renderRecords()"><option value="">ทุกสถานะ</option><option>รับแจ้งใหม่</option><option>อยู่ระหว่างดำเนินการ</option><option>รอติดตามสัตว์</option><option>รอติดตามผู้สัมผัส</option><option>ปิดเหตุการณ์</option></select><button class="btn soft" onclick="exportCSV()">ส่งออก CSV</button></div>
+    <div class="tablewrap"><table><thead><tr><th>รหัสเหตุการณ์</th><th>วันที่เกิดเหตุ</th><th>ชนิดสัตว์</th><th>ตำบล</th><th>ลักษณะสัมผัส</th><th>ความเสี่ยง</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="allRows"></tbody></table></div>
+   </div>
+  </section>
+  <section id="backup" class="view">
+   <div class="head"><div><h1>สำรองและกู้คืนข้อมูล</h1><div class="sub">ส่งออกข้อมูลทั้งหมดเป็น JSON หรือกู้คืนจากไฟล์สำรอง</div></div></div>
+   <div class="panel">
+    <h3>สำรองข้อมูล</h3><p class="smallnote">ดาวน์โหลดไฟล์ JSON เก็บไว้ในพื้นที่ปลอดภัย ผู้ที่มีไฟล์สำรองอาจเข้าถึงข้อมูลในระบบได้ จึงควรจำกัดสิทธิ์และเข้ารหัสไฟล์ตามนโยบายหน่วยงาน</p>
+    <button class="btn primary" onclick="backupJSON()">ดาวน์โหลดไฟล์สำรอง JSON</button>
+   </div>
+   <div class="panel">
+    <h3>กู้คืนข้อมูลจากไฟล์สำรอง</h3><p class="smallnote">การกู้คืนจะแทนที่ข้อมูลปัจจุบันในเบราว์เซอร์นี้ทั้งหมด โปรดสำรองข้อมูลปัจจุบันก่อนดำเนินการ</p>
+    <input type="file" id="restoreFile" accept=".json,application/json"><button class="btn danger" onclick="restoreJSON()">กู้คืนข้อมูลจากไฟล์</button>
+   </div>
+   <div class="panel"><h3>สถานะพื้นที่จัดเก็บ</h3><p id="storageInfo" class="smallnote"></p></div>
+  </section>
+ </div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const STORE_KEY='sriracha_rabies_local_v1';
+const GAS_WEB_APP_URL='https://script.google.com/macros/s/AKfycbwPdwi3JgbhgwhNTE4hfK4fQFpzY7SG_3mCj5KB9w9HVCIlAB7psIPgyD7P_pvzu7KF/exec';
+let incidents=loadData();
+const titles={dashboard:'ภาพรวม',new:'แจ้งเหตุสัตว์กัด/สัมผัส',records:'ทะเบียนเหตุการณ์',backup:'สำรอง/กู้คืนข้อมูล'};
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function loadData(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||'[]')}catch(e){return []}}
+function persist(){localStorage.setItem(STORE_KEY,JSON.stringify(incidents))}
+function checkSheetConnection(){
+ const el=document.getElementById('connectionStatus');el.textContent='กำลังตรวจสอบ…';el.style.color='#718096';
+ const callback='gasHealth_'+Date.now()+'_'+Math.floor(Math.random()*10000);const script=document.createElement('script');let done=false;
+ const finish=(ok,message)=>{if(done)return;done=true;clearTimeout(timer);script.remove();delete window[callback];el.textContent=message;el.style.color=ok?'#168365':'#cf4545'};
+ window[callback]=r=>finish(!!(r&&r.connected),r&&r.connected?'เชื่อมต่อแล้ว ('+r.spreadsheet+')':(r&&r.error?'ชีตไม่พร้อม: '+r.error:'ได้รับสถานะไม่ถูกต้อง'));
+ script.onerror=()=>finish(false,'โหลด URL ไม่ผ่าน: ตรวจอินเทอร์เน็ต/สิทธิ์ GAS');const timer=setTimeout(()=>finish(false,'หมดเวลา: อัปเดต deployment GAS แล้วลองใหม่'),12000);
+ script.onload=()=>{if(!done)setTimeout(()=>{if(!done)finish(false,'GAS ไม่ส่งสถานะ: deploy Code.gs เวอร์ชันล่าสุด')},500)};
+ script.src=GAS_WEB_APP_URL+'?health=1&callback='+callback+'&t='+Date.now();document.head.appendChild(script);
+}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.getElementById('crumb').textContent=titles[id];if(id==='records')renderRecords();if(id==='backup')storageInfo();if(id==='dashboard')renderDashboard()}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function pill(s){let v=String(s||'-');let cls=(v==='สูง'||v==='เร่งด่วน')?'red':(v==='ปิดเหตุการณ์'||v==='ติดตามครบตามแผน')?'green':(v.includes('รอ')||v==='รอประเมิน')?'amber':'';return `<span class="pill ${cls}">${esc(v)}</span>`}
+function rowHTML(r,withAction=false){return `<tr><td><b>${esc(r.incident_id)}</b></td><td>${esc(r.event_date)}</td><td>${esc(r.animal_type)}</td><td>${esc(r.subdistrict||'-')}</td>${withAction?`<td>${esc(r.exposure_type)}</td>`:''}<td>${pill(r.risk_level)}</td><td>${pill(r.incident_status)}</td>${withAction?`<td><button class="btn danger" onclick="deleteIncident('${r.incident_id}')">ลบ</button></td>`:''}</tr>`}
+function renderDashboard(){
+ const now=new Date(),ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+ const open=incidents.filter(x=>x.incident_status!=='ปิดเหตุการณ์'),urgent=incidents.filter(x=>['สูง','เร่งด่วน'].includes(x.risk_level)&&x.incident_status!=='ปิดเหตุการณ์');
+ document.getElementById('kTotal').textContent=incidents.length;
+ document.getElementById('kMonth').textContent=incidents.filter(x=>(x.event_date||'').slice(0,7)===ym).length;
+ document.getElementById('kPersons').textContent=incidents.reduce((a,x)=>a+(Number(x.person_count)||1),0);
+ document.getElementById('kOpen').textContent=open.length;document.getElementById('kUrgent').textContent=urgent.length;
+ const recent=[...incidents].reverse().slice(0,7);
+ document.getElementById('recentRows').innerHTML=recent.length?recent.map(r=>`<tr><td><b>${esc(r.incident_id)}</b></td><td>${esc(r.event_date)}</td><td>${esc(r.animal_type)}</td><td>${esc(r.subdistrict||'-')}</td><td>${pill(r.risk_level)}</td><td>${pill(r.incident_status)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">ยังไม่มีข้อมูล เริ่มต้นโดยกด “บันทึกเหตุการณ์ใหม่”</td></tr>';
+ drawCharts();
+}
+function drawCharts(){
+ const months=[];const d=new Date();for(let i=5;i>=0;i--){let x=new Date(d.getFullYear(),d.getMonth()-i,1);months.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'))}
+ const monthVals=months.map(m=>incidents.filter(r=>(r.event_date||'').slice(0,7)===m).length);
+ const animals=[...new Set(incidents.map(r=>r.animal_type||'ไม่ระบุ'))];const animalVals=animals.map(a=>incidents.filter(r=>(r.animal_type||'ไม่ระบุ')===a).length);
+ drawLine(document.getElementById('monthChart'),months,monthVals);drawDonut(document.getElementById('animalChart'),animals,animalVals);
+}
+function drawLine(canvas,labels,values){
+ const c=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;c.scale(dpr,dpr);c.clearRect(0,0,w,h);
+ const pad={l:32,r:12,t:15,b:32},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b,max=Math.max(4,...values);c.font='10px Tahoma';c.strokeStyle='#e8edf2';c.fillStyle='#8292a1';c.lineWidth=1;
+ for(let i=0;i<=4;i++){let y=pad.t+ch*i/4;c.beginPath();c.moveTo(pad.l,y);c.lineTo(w-pad.r,y);c.stroke();c.fillText(Math.round(max*(4-i)/4),4,y+3)}
+ const pts=values.map((v,i)=>({x:pad.l+(labels.length<=1?cw/2:i*cw/(labels.length-1)),y:pad.t+ch-(v/max)*ch}));
+ if(pts.length){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.strokeStyle='#1769aa';c.lineWidth=2.5;c.stroke();pts.forEach((p,i)=>{c.beginPath();c.arc(p.x,p.y,3.5,0,Math.PI*2);c.fillStyle='#1769aa';c.fill();c.fillStyle='#8292a1';c.textAlign='center';c.fillText(labels[i].slice(5),p.x,h-9)})}
+}
+function drawDonut(canvas,labels,values){
+ const c=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;c.scale(dpr,dpr);c.clearRect(0,0,w,h);
+ const total=values.reduce((a,b)=>a+b,0),cx=w/2,cy=h/2-10,r=Math.min(w*.25,h*.36),ri=r*.58;const colors=['#1769aa','#0e9384','#e0a43b','#7b6db2','#d36d65','#5b9eae'];
+ if(!total){c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.strokeStyle='#edf1f5';c.lineWidth=r-ri;c.stroke();c.fillStyle='#8797a7';c.textAlign='center';c.font='12px Tahoma';c.fillText('ยังไม่มีข้อมูล',cx,cy+4);return}
+ let a=-Math.PI/2;values.forEach((v,i)=>{let b=a+v/total*Math.PI*2;c.beginPath();c.arc(cx,cy,r,a,b);c.arc(cx,cy,ri,b,a,true);c.closePath();c.fillStyle=colors[i%colors.length];c.fill();a=b});
+ c.fillStyle='#203449';c.font='bold 20px Tahoma';c.textAlign='center';c.fillText(total,cx,cy+5);
+ c.font='10px Tahoma';let x=10,y=h-15;labels.forEach((l,i)=>{if(i>3)return;c.fillStyle=colors[i%colors.length];c.fillRect(x,y-8,8,8);c.fillStyle='#6c7f91';c.textAlign='left';c.fillText(l,x+12,y);x+=Math.min(105,w/labels.length+15)})
+}
+function saveIncident(e){
+ e.preventDefault();const p=Object.fromEntries(new FormData(e.target).entries());
+ if(p.latitude&&(Number(p.latitude)<-90||Number(p.latitude)>90)){toast('Latitude ไม่ถูกต้อง');return}
+ if(p.longitude&&(Number(p.longitude)<-180||Number(p.longitude)>180)){toast('Longitude ไม่ถูกต้อง');return}
+ const now=new Date(),stamp=now.getFullYear()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'-'+String(now.getHours()).padStart(2,'0')+String(now.getMinutes()).padStart(2,'0')+String(now.getSeconds()).padStart(2,'0');
+ p.incident_id='RB-'+stamp+'-'+Math.floor(100+Math.random()*900);p.created_at=now.toISOString();
+ p.person_count=Math.max(1,Number(p.person_count)||1);
+ incidents.push(p);persist();e.target.reset();toast('บันทึกข้อมูลเรียบร้อย รหัส '+p.incident_id);showView('dashboard');
+}
+function renderRecords(){
+ const q=(document.getElementById('searchBox').value||'').toLowerCase(),s=document.getElementById('statusFilter').value;
+ const rows=[...incidents].reverse().filter(r=>(!s||r.incident_status===s)&&[r.incident_id,r.subdistrict,r.animal_type,r.village].join(' ').toLowerCase().includes(q));
+ document.getElementById('allRows').innerHTML=rows.length?rows.map(r=>rowHTML(r,true)).join(''):'<tr><td colspan="8" class="empty">ไม่พบข้อมูล</td></tr>';
+}
+function deleteIncident(id){if(!confirm('ยืนยันลบเหตุการณ์ '+id+' ?'))return;incidents=incidents.filter(x=>x.incident_id!==id);persist();renderRecords();renderDashboard();toast('ลบรายการแล้ว')}
+function backupJSON(){
+ const blob=new Blob([JSON.stringify({app:'SRIRACHA RABIES',version:1,exported_at:new Date().toISOString(),incidents},null,2)],{type:'application/json'});
+ downloadBlob(blob,'sriracha-rabies-backup-'+new Date().toISOString().slice(0,10)+'.json');toast('สร้างไฟล์สำรองแล้ว');
+}
+function restoreJSON(){
+ const f=document.getElementById('restoreFile').files[0];if(!f){toast('กรุณาเลือกไฟล์ JSON');return}
+ if(!confirm('การกู้คืนจะแทนที่ข้อมูลปัจจุบันทั้งหมด ต้องการดำเนินการต่อหรือไม่?'))return;
+ const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);const arr=Array.isArray(data)?data:data.incidents;if(!Array.isArray(arr))throw Error('รูปแบบไฟล์ไม่ถูกต้อง');incidents=arr;persist();renderDashboard();storageInfo();toast('กู้คืนข้อมูล '+incidents.length+' รายการแล้ว')}catch(e){toast('กู้คืนไม่สำเร็จ: '+e.message)}};reader.readAsText(f);
+}
+function exportCSV(){
+ const headers=['incident_id','event_date','event_time','person_count','facility_name','subdistrict','village','exposure_type','exposure_site','animal_type','animal_description','animal_status','animal_owner','medical_facility','medical_assessment_date','vaccine_status','rig_status','risk_level','incident_status','notes'];
+ const lines=[headers.join(','),...incidents.map(r=>headers.map(h=>'"'+String(r[h]??'').replace(/"/g,'""')+'"').join(','))];
+ downloadBlob(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),'sriracha-rabies-incidents.csv');toast('ส่งออก CSV แล้ว');
+}
+function downloadBlob(blob,name){const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
+function storageInfo(){const bytes=new Blob([localStorage.getItem(STORE_KEY)||'']).size;document.getElementById('storageInfo').textContent='มีข้อมูล '+incidents.length+' เหตุการณ์ | ใช้พื้นที่จัดเก็บประมาณ '+(bytes/1024).toFixed(1)+' KB | จัดเก็บใน Local Storage ของเบราว์เซอร์นี้'}
+window.addEventListener('resize',()=>{if(document.getElementById('dashboard').classList.contains('active'))drawCharts()});
+renderDashboard();
+checkSheetConnection();setInterval(checkSheetConnection,60000);
+</script>
+</body>
+</html>
